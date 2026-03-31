@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Lab Studio — Partnership Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off-white: #f7f6f3;
+  --bg: #faf9f7;
+  --ink: #0f1117;
+  --ink-70: #3c404a;
+  --ink-40: #8a8f9a;
+  --ink-15: #e8e7e4;
+  --rule: #e2e1de;
+  --accent: #1a56db;
+  --accent-light: #eef2ff;
+  --accent-mid: #c7d7fd;
+  --gold: #b45309;
+  --gold-light: #fef3c7;
+  --green: #0f7360;
+  --green-light: #d1fae5;
+  --radius: 6px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,249,247,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.topbar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.topbar-logo em { font-style: normal; color: var(--accent); }
+.topbar-right { font-size: 0.75rem; color: var(--ink-40); letter-spacing: 0.04em; }
+
+/* ─── HERO ─── */
+.hero { background: var(--white); border-bottom: 1px solid var(--rule); }
+.hero-inner {
+  max-width: 1160px; margin: 0 auto;
+  padding: 6rem 3rem 0;
+  display: grid; grid-template-columns: 1fr 360px;
+  gap: 4rem; align-items: end;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-light); border: 1px solid var(--accent-mid);
+  border-radius: 100px; padding: 5px 14px;
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.8rem;
+}
+.hero-tag span {
+  width: 5px; height: 5px; background: var(--accent);
+  border-radius: 50%; display: inline-block;
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 800; line-height: 1.08;
+  letter-spacing: -0.02em; color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-lead {
+  font-size: 1rem; color: var(--ink-70);
+  max-width: 520px; font-weight: 300;
+  line-height: 1.85; margin-bottom: 2.5rem;
+}
+.hero-meta-row {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  padding: 1.8rem 0;
+  border-top: 1px solid var(--rule);
+}
+.hero-meta-item { font-size: 0.78rem; color: var(--ink-40); }
+.hero-meta-item strong { color: var(--ink-70); font-weight: 500; display: block; margin-bottom: 2px; }
+.hero-panel {
+  background: var(--ink);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 2.2rem 2rem; align-self: end;
+}
+.hero-panel-title {
+  font-size: 0.63rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35); margin-bottom: 1.6rem;
+}
+.hero-stat {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.hero-stat:last-child { border-bottom: none; padding-bottom: 0; }
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem; font-weight: 700;
+  color: #93c5fd; line-height: 1; min-width: 64px;
+}
+.hero-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+
+/* ─── STATS ROW ─── */
+.stats-row {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--white);
+}
+.stat-cell {
+  padding: 2rem 1rem; text-align: center;
+  border-right: 1px solid var(--rule);
+  transition: background 0.2s;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: var(--accent-light); }
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 800;
+  color: var(--ink); line-height: 1; letter-spacing: -0.02em;
+}
+.stat-n sup { font-size: 1.1rem; }
+.stat-l {
+  font-size: 0.7rem; color: var(--ink-40);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-top: 0.35rem; font-weight: 500;
+}
+
+/* ─── LAYOUT ─── */
+.wrapper { max-width: 1160px; margin: 0 auto; padding: 0 3rem; }
+.section { padding: 5.5rem 0; }
+.section-alt { background: var(--white); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.divider { height: 1px; background: var(--rule); }
+
+.section-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.9rem;
+}
+.section-eyebrow::before {
+  content: ''; width: 18px; height: 1.5px;
+  background: var(--accent); flex-shrink: 0;
+}
+.section-eyebrow .num {
+  background: var(--accent-light); color: var(--accent);
+  border-radius: 4px; padding: 1px 7px;
+  font-size: 0.66rem; margin-right: 2px;
+}
+.section-h {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 700; letter-spacing: -0.02em;
+  color: var(--ink); line-height: 1.15; margin-bottom: 0.9rem;
+}
+.section-h em { font-style: italic; color: var(--accent); }
+.section-lead {
+  font-size: 0.98rem; color: var(--ink-70);
+  max-width: 640px; font-weight: 300;
+  line-height: 1.85; margin-bottom: 2.8rem;
+}
+
+/* ─── TOC ─── */
+.toc-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: var(--radius-lg);
+  overflow: hidden; margin-top: 2.5rem;
+}
+.toc-item {
+  background: var(--white); padding: 1.05rem 1.4rem;
+  display: flex; align-items: center; gap: 0.9rem;
+  transition: background 0.2s;
+}
+.toc-item:hover { background: var(--accent-light); }
+.toc-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.82rem; font-weight: 700; color: var(--accent); min-width: 20px;
+}
+.toc-t { font-size: 0.82rem; color: var(--ink-70); }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--white); border: 1px solid var(--rule);
+  border-radius: var(--radius-lg); padding: 1.7rem;
+  transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+}
+.card:hover { box-shadow: var(--shadow-md); border-color: var(--accent-mid); transform: translateY(-2px); }
+.card-icon {
+  width: 38px; height: 38px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; margin-bottom: 1rem;
+}
+.ci-blue { background: var(--accent-light); }
+.ci-gold { background: var(--gold-light); }
+.ci-green { background: var(--green-light); }
+.card h3 { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 0.65rem; }
+.card p { font-size: 0.84rem; color: var(--ink-70); line-height: 1.75; }
+
+/* ─── GRIDS ─── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4rem; }
+
+/* ─── CALLOUT ─── */
+.callout {
+  background: var(--accent-light); border: 1px solid var(--accent-mid);
+  border-left: 3px solid var(--accent); border-radius: var(--radius-lg);
+  padding: 1.8rem 2rem; margin-top: 2.5rem;
+}
+.callout h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 700; color: var(--ink);
+  margin-bottom: 0.55rem; font-style: italic;
+}
+.callout p { font-size: 0.88rem; color: var(--ink-70); line-height: 1.8; font-weight: 300; }
+.callout-gold { background: var(--gold-light); border-color: #fcd34d; border-left-color: var(--gold); }
+.callout-gold h3 { color: var(--gold); }
+
+/* ─── TABLES ─── */
+.t-wrapper { border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; margin-top: 2rem; box-shadow: var(--shadow-sm); }
+.t { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.t thead tr { background: var(--ink); }
+.t th {
+  padding: 0.85rem 1.2rem; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.65); text-align: left;
+}
+.t td {
+  padding: 0.82rem 1.2rem; border-bottom: 1px solid var(--rule);
+  color: var(--ink-70); vertical-align: top; line-height: 1.6;
+}
+.t td:first-child { color: var(--ink); font-weight: 500; }
+.t tbody tr:hover { background: var(--off-white); }
+.t tbody tr:last-child td { border-bottom: none; }
+
+/* ─── ROLE BOXES ─── */
+.role-box { border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); }
+.role-hd {
+  padding: 0.85rem 1.5rem; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid var(--rule);
+}
+.role-hd.a { background: var(--accent-light); color: var(--accent); }
+.role-hd.b { background: var(--gold-light); color: var(--gold); }
+.role-ul { padding: 1.3rem 1.5rem; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.role-ul li { font-size: 0.84rem; color: var(--ink-70); display: flex; align-items: flex-start; gap: 8px; }
+.role-ul.a li::before { content: '→'; color: var(--accent); flex-shrink: 0; font-weight: 600; }
+.role-ul.b li::before { content: '→'; color: var(--gold); flex-shrink: 0; font-weight: 600; }
+
+/* ─── BULLET LIST ─── */
+.bl { list-style: none; display: flex; flex-direction: column; gap: 0.48rem; }
+.bl li { font-size: 0.84rem; color: var(--ink-70); display: flex; align-items: flex-start; gap: 8px; line-height: 1.65; }
+.bl li::before { content: '–'; color: var(--accent); flex-shrink: 0; font-weight: 600; margin-top: 1px; }
+
+/* ─── IMPACT GRID ─── */
+.impact-grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: var(--radius-lg);
+  overflow: hidden; margin-top: 2.5rem;
+}
+.impact-item { background: var(--white); padding: 1.8rem 2rem; transition: background 0.2s; }
+.impact-item:hover { background: var(--accent-light); }
+.impact-item p { font-size: 0.88rem; color: var(--ink-70); line-height: 1.75; font-weight: 300; }
+.impact-item p strong { color: var(--ink); font-weight: 600; }
+
+/* ─── CURRICULUM PARTS ─── */
+.part { border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 0.65rem; background: var(--white); transition: box-shadow 0.2s; }
+.part:hover { box-shadow: var(--shadow-sm); }
+.part-hd { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.6rem; background: var(--off-white); border-bottom: 1px solid var(--rule); }
+.part-badge { background: var(--ink); color: var(--white); font-size: 0.63rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; flex-shrink: 0; }
+.part-title { font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+.part-mods { font-size: 0.76rem; color: var(--ink-40); margin-left: auto; }
+.part-desc { padding: 0.9rem 1.6rem; font-size: 0.84rem; color: var(--ink-70); }
+
+/* ─── STEPS ─── */
+.steps { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 2.5rem; }
+.step-row {
+  display: flex; gap: 1.8rem; align-items: flex-start;
+  padding: 1.5rem 1.8rem; background: var(--white);
+  border: 1px solid var(--rule); border-radius: var(--radius-lg);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.step-row:hover { box-shadow: var(--shadow-sm); border-color: var(--accent-mid); }
+.step-n {
+  min-width: 38px; height: 38px; background: var(--ink);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700;
+  color: var(--white); flex-shrink: 0;
+}
+.step-body h4 { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 0.28rem; }
+.step-body p { font-size: 0.83rem; color: var(--ink-70); line-height: 1.7; }
+
+/* ─── DELIVERABLES ─── */
+.dlv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px,1fr)); gap: 0.8rem; margin-top: 1.8rem; }
+.dlv-item {
+  background: var(--white); border: 1px solid var(--rule);
+  border-radius: var(--radius-lg); padding: 1rem 1.2rem;
+  display: flex; gap: 0.8rem; align-items: flex-start;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.dlv-item:hover { border-color: var(--accent-mid); box-shadow: var(--shadow-sm); }
+.dlv-n { font-family: 'Playfair Display', serif; font-size: 0.78rem; font-weight: 700; color: var(--accent); min-width: 20px; }
+.dlv-t { font-size: 0.81rem; color: var(--ink-70); line-height: 1.55; }
+
+/* ─── PRICING ─── */
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 2.5rem; }
+.pricing-card {
+  background: var(--white); border: 1px solid var(--rule);
+  border-radius: var(--radius-lg); padding: 2rem 1.8rem;
+  position: relative; transition: box-shadow 0.25s, transform 0.25s;
+}
+.pricing-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.pricing-card.featured { border-color: var(--accent); border-width: 1.5px; box-shadow: 0 0 0 4px var(--accent-light), var(--shadow-sm); }
+.pricing-badge {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: var(--white);
+  font-size: 0.63rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 3px 14px; border-radius: 100px;
+}
+.pricing-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 0.35rem; }
+.pricing-desc { font-size: 0.8rem; color: var(--ink-40); margin-bottom: 1.3rem; font-weight: 300; }
+.pricing-divider { height: 1px; background: var(--rule); margin-bottom: 1.1rem; }
+.pricing-feat { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.pricing-feat li { font-size: 0.82rem; color: var(--ink-70); display: flex; align-items: flex-start; gap: 7px; }
+.pricing-feat li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+/* ─── COMPARE TABLE ─── */
+.vs-wrap { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--rule); margin-top: 2rem; box-shadow: var(--shadow-sm); }
+.cmp { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.cmp thead tr { background: var(--off-white); }
+.cmp th { padding: 0.95rem 1.3rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; border: 1px solid var(--rule); color: var(--ink); }
+.cmp th:last-child { color: var(--accent); background: var(--accent-light); }
+.cmp td { padding: 0.9rem 1.3rem; border: 1px solid var(--rule); vertical-align: top; line-height: 1.65; }
+.cmp td:first-child { color: var(--ink-40); background: var(--off-white); }
+.cmp td:last-child { color: var(--ink-70); }
+.cmp tbody tr:hover td { background: var(--accent-light); }
+
+/* ─── FOOTER ─── */
+.footer { background: var(--ink); padding: 5rem 0 3rem; }
+.footer-inner { max-width: 1160px; margin: 0 auto; padding: 0 3rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 800; color: var(--white); margin-bottom: 0.55rem; }
+.footer-tagline { font-size: 0.81rem; color: rgba(255,255,255,0.4); line-height: 1.7; font-weight: 300; }
+.footer-col-title { font-size: 0.63rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 0.9rem; }
+.footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.footer-col-links a { font-size: 0.83rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+.footer-col-links a:hover { color: var(--white); }
+.footer-bottom { max-width: 1160px; margin: 3rem auto 0; padding: 2rem 3rem 0; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: rgba(255,255,255,0.22); }
+
+/* ─── FADE IN ─── */
+.fi { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fi.v { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-panel { border-radius: var(--radius-lg); }
+  .stats-row { grid-template-columns: repeat(3,1fr); }
+  .g2, .g3 { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .topbar, .wrapper { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .hero-inner { padding: 4rem 1.5rem 0; }
+}
+@media (max-width: 600px) {
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+  .impact-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-logo">AI <em>Lab</em> Studio</div>
+  <div class="topbar-right">Partnership Proposal · March 31, 2026</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><span></span>Proposed for Academic Partnership</div>
+      <h1>Practical <em>AI Education</em><br>for the Next Generation</h1>
+      <p class="hero-lead">A structured, project-based AI programme for students of Age 10 &amp; Onwards — delivering real skills, real projects, and measurable outcomes through an institutional partnership.</p>
+      <div class="hero-meta-row">
+        <div class="hero-meta-item"><strong>Prepared by</strong>AI Lab Studio</div>
+        <div class="hero-meta-item"><strong>Date</strong>March 31, 2026</div>
+        <div class="hero-meta-item"><strong>Format</strong>Online Live Sessions</div>
+        <div class="hero-meta-item"><strong>Audience</strong>Age 10 &amp; Onwards</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="hero-panel-title">Programme at a glance</div>
+      <div class="hero-stat"><div class="hero-stat-num">16</div><div class="hero-stat-label">Week Programme Duration</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">150+</div><div class="hero-stat-label">AI Tools Covered</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">10</div><div class="hero-stat-label">Project Modules</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">80%</div><div class="hero-stat-label">Hands-On Learning</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Classes Per Week</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">1.5hr</div><div class="hero-stat-label">Per Interactive Session</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS ROW -->
+<div class="stats-row">
+  <div class="stat-cell"><div class="stat-n">16</div><div class="stat-l">Week Program</div></div>
+  <div class="stat-cell"><div class="stat-n">150<sup>+</sup></div><div class="stat-l">AI Tools</div></div>
+  <div class="stat-cell"><div class="stat-n">100<sup>%</sup></div><div class="stat-l">Hands-On</div></div>
+  <div class="stat-cell"><div class="stat-n">10</div><div class="stat-l">Modules</div></div>
+  <div class="stat-cell"><div class="stat-n">1.5<sup style="font-size:0.9rem">hr</sup></div><div class="stat-l">Per Class</div></div>
+  <div class="stat-cell"><div class="stat-n">3</div><div class="stat-l">Classes / Week</div></div>
+</div>
+
+<!-- TOC -->
+<section class="section section-alt fi">
+  <div class="wrapper">
+    <div class="section-eyebrow">Contents</div>
+    <h2 class="section-h">What's Inside <em>This Proposal</em></h2>
+    <div class="toc-grid">
+      <div class="toc-item"><span class="toc-n">01</span><span class="toc-t">Executive Summary</span></div>
+      <div class="toc-item"><span class="toc-n">02</span><span class="toc-t">About AI Lab Studio</span></div>
+      <div class="toc-item"><span class="toc-n">03</span><span class="toc-t">The Opportunity — Why Now?</span></div>
+      <div class="toc-item"><span class="toc-n">04</span><span class="toc-t">What We Offer Your Institution</span></div>
+      <div class="toc-item"><span class="toc-n">05</span><span class="toc-t">Programme Structure &amp; Curriculum</span></div>
+      <div class="toc-item"><span class="toc-n">06</span><span class="toc-t">Delivery Model</span></div>
+      <div class="toc-item"><span class="toc-n">07</span><span class="toc-t">Technology and Tools</span></div>
+      <div class="toc-item"><span class="toc-n">08</span><span class="toc-t">Student Experience &amp; Outcomes</span></div>
+      <div class="toc-item"><span class="toc-n">09</span><span class="toc-t">Roles &amp; Responsibilities</span></div>
+      <div class="toc-item"><span class="toc-n">10</span><span class="toc-t">Quality Assurance &amp; Reporting</span></div>
+      <div class="toc-item"><span class="toc-n">11</span><span class="toc-t">Partnership Agreement Terms</span></div>
+      <div class="toc-item"><span class="toc-n">12</span><span class="toc-t">Pricing</span></div>
+      <div class="toc-item"><span class="toc-n">13</span><span class="toc-t">Why Partner With AI Lab Studio</span></div>
+      <div class="toc-item"><span class="toc-n">14</span><span class="toc-t">Next Steps</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 EXECUTIVE SUMMARY -->
+<section class="section fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">01</span> Executive Summary</div>
+    <h2 class="section-h">The <em>Partnership</em> at a Glance</h2>
+    <p class="section-lead">AI Lab Studio is a structured, project-based AI education programme for students of Age 10 &amp; Onwards. We seek partnerships with forward-thinking coaching centres and educational organisations who believe every young person deserves access to practical, future-ready technology skills.</p>
+    <div class="g2">
+      <div class="role-box">
+        <div class="role-hd a">What AI Lab Studio Brings</div>
+        <ul class="role-ul a">
+          <li>A complete, battle-tested 16 Week Curriculum</li>
+          <li>Expert instruction and session delivery</li>
+          <li>150+ real AI tools introduced hands-on</li>
+          <li>All session materials, worksheets, and guides</li>
+          <li>Student progress tracking and reporting</li>
+          <li>Certificates of Completion for each student</li>
+          <li>Parent Showcase at programme end</li>
+        </ul>
+      </div>
+      <div class="role-box">
+        <div class="role-hd b">What Your Institution Brings</div>
+        <ul class="role-ul b">
+          <li>Enrolled students (Age 10 &amp; Onwards)</li>
+          <li>Administrative coordination support</li>
+          <li>Trust in a shared educational mission</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <h3>Core Proposition</h3>
+      <p>You have students who are ready to learn the most important skill of their generation. We have the curriculum, the tools, and the teaching methodology to deliver that learning — practically, ethically, and memorably. This partnership asks you to open the door. We will do the rest.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 ABOUT -->
+<section class="section section-alt fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">02</span> About AI Lab Studio</div>
+    <h2 class="section-h">Built for <em>Practical</em> Learning</h2>
+    <p class="section-lead">AI Lab Studio teaches students of Age 10 &amp; Onwards how AI works — from machine learning and large language models to hands-on creation of AI images, videos, websites, and business projects. Designed with one non-negotiable principle: students must build something real in every single session.</p>
+    <div class="callout">
+      <h3>80% Hands-On. 20% Concept.</h3>
+      <p>Every session follows a four-step structure: <strong>SPARK</strong> (a real-world challenge), <strong>UNPACK</strong> (the concept behind it), <strong>BUILD</strong> (hands-on creation with AI tools), and <strong>REFLECT</strong> (critical thinking about what was made). Students never sit through a lecture without immediately applying what they heard.</p>
+    </div>
+    <div class="t-wrapper" style="margin-top:2.5rem;">
+      <table class="t">
+        <thead><tr><th>Programme Detail</th><th>Information</th></tr></thead>
+        <tbody>
+          <tr><td>Target Students</td><td>Age 10 &amp; Onwards</td></tr>
+          <tr><td>Total Duration</td><td>16 Weeks</td></tr>
+          <tr><td>Session Duration</td><td>90 minutes per class, 3 classes per week</td></tr>
+          <tr><td>Programme Parts</td><td>4 parts across 10 modules</td></tr>
+          <tr><td>Format &amp; Timings</td><td>Online — after-school (Evening / Night)</td></tr>
+          <tr><td>Device Requirement</td><td>One laptop or tablet per student</td></tr>
+          <tr><td>Language of Delivery</td><td>English</td></tr>
+          <tr><td>Certificate</td><td>Certificate of Completion by AI Lab Studio</td></tr>
+          <tr><td>Final Event</td><td>Live Parent Showcase</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 OPPORTUNITY -->
+<section class="section fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">03</span> The Opportunity</div>
+    <h2 class="section-h">Why <em>Now</em> Matters</h2>
+    <p class="section-lead">We are living through the most significant technological shift since the internet. Students in your institution today will enter the workforce in 5–10 years. The question is not whether they will need to understand AI — they will. The question is whether they will be ready.</p>
+    <div class="impact-grid">
+      <div class="impact-item"><p><strong>97 million new AI-related jobs</strong> expected by 2030 (World Economic Forum) — while 85 million traditional roles are displaced.</p></div>
+      <div class="impact-item"><p><strong>Prompt Engineering, AI Agent Design, and Automation Workflow</strong> are now core competencies listed by LinkedIn, Google, and Microsoft.</p></div>
+      <div class="impact-item"><p><strong>Less than 5% of schools</strong> in India currently offer any structured AI literacy programme for middle-school students.</p></div>
+      <div class="impact-item"><p><strong>Students who learn AI tools by age 15</strong> have a measurable advantage in competitive examinations, college interviews, and early career opportunities.</p></div>
+    </div>
+    <div class="g2" style="margin-top:2rem;">
+      <div class="card">
+        <div class="card-icon ci-blue">⚠️</div>
+        <h3>The Risk of Waiting</h3>
+        <p>Students who only consume AI tools — rather than understand and direct them — will be outcompeted by peers who learned early. Passive use of ChatGPT is not a skill. Knowing how to engineer a prompt, build an agent, or automate a workflow — that is a skill.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-green">🚀</div>
+        <h3>The Advantage of Acting Now</h3>
+        <p>Institutions offering structured AI education today stand out in a crowded field. Parents are actively seeking these programmes. Students who complete AI Lab Studio carry a portfolio, a certificate, and capabilities that distinguish them at every stage ahead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 WHAT WE OFFER -->
+<section class="section section-alt fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">04</span> What We Offer Your Institution</div>
+    <h2 class="section-h">A Complete <em>Managed</em> Experience</h2>
+    <p class="section-lead">This is not a textbook-and-lecture programme. We deliver a complete, managed educational experience. Here is precisely what your institution receives.</p>
+    <div class="g3">
+      <div class="card">
+        <div class="card-icon ci-blue">📚</div>
+        <h3>A. Complete Curriculum Delivery</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>Session-by-session lesson plans for all 10 modules</li>
+          <li>Hands-on AI Projects and real Use Cases</li>
+          <li>Guides, Prompt Sheets, Templates &amp; Materials</li>
+          <li>Grade-differentiated activities across all levels</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-blue">🧑‍🏫</div>
+        <h3>B. Instructor Support</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>Pre-programme DEMO session</li>
+          <li>Regular check-ins every 2–3 sessions</li>
+          <li>On-call support via WhatsApp or email</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-blue">🛠️</div>
+        <h3>C. Student Materials</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>Digital toolkit: 150+ AI tools with access links</li>
+          <li>Multiple AI Projects and Use Cases</li>
+          <li>Project templates for each module</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-gold">👨‍👩‍👧</div>
+        <h3>D. Parent Engagement</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>Welcome letter explaining the programme</li>
+          <li>Mid-programme progress report</li>
+          <li>Final Live Parent Showcase session</li>
+          <li>Regular Parent FAQ communications</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-green">📊</div>
+        <h3>E. Reporting &amp; Certification</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>Individual student progress tracking</li>
+          <li>End-of-programme performance summary</li>
+          <li>AI Lab Studio Certificate of Completion</li>
+          <li>Portfolio documentation of student outputs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 05 CURRICULUM -->
+<section class="section fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">05</span> Programme Structure &amp; Curriculum</div>
+    <h2 class="section-h">Four Parts, <em>Ten Modules</em></h2>
+    <p class="section-lead">Each part builds on the previous — from foundational understanding through creative application, into real-world applied skills, and finally a self-designed capstone project presented live to parents.</p>
+    <div style="margin-top:2rem;">
+      <div class="part"><div class="part-hd"><span class="part-badge">Part 1</span><span class="part-title">AI Foundations</span><span class="part-mods">Modules 1–3</span></div><div class="part-desc">What is AI, Machine Learning, Neural Networks, LLMs, Tokenisation, Prompt Engineering, AI Agents, Custom GPTs</div></div>
+      <div class="part"><div class="part-hd"><span class="part-badge">Part 2</span><span class="part-title">Creative AI</span><span class="part-mods">Modules 4–5</span></div><div class="part-desc">Image and Video Generation, Text-to-Video, AI Voiceover, Content Creation, Brand Design, Digital Citizenship</div></div>
+      <div class="part"><div class="part-hd"><span class="part-badge">Part 3</span><span class="part-title">Applied AI</span><span class="part-mods">Modules 6–9</span></div><div class="part-desc">AI Productivity, Study Schedules, Website Building, Multi-Agent Systems, Automation Pipelines (Zapier, Make.com), Monetisation</div></div>
+      <div class="part"><div class="part-hd"><span class="part-badge">Part 4</span><span class="part-title">Capstone &amp; Showcase</span><span class="part-mods">Module 10</span></div><div class="part-desc">Integration of all skills, Project Polish, Live Presentation Skills, Final Parent Showcase</div></div>
+    </div>
+    <div class="t-wrapper">
+      <table class="t">
+        <thead><tr><th>Session</th><th>Module</th><th>Key Concepts</th><th>Hands-On Deliverable</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Welcome to AI</td><td>What is AI, ML, Neural Networks, AI Ethics</td><td>Is It AI Game &amp; Design Your AI Helper</td></tr>
+          <tr><td>2</td><td>LLMs &amp; Prompting</td><td>How LLMs work, Tokenisation, Prompt Engineering</td><td>Token Counter Challenge &amp; Prompt Showdown</td></tr>
+          <tr><td>3</td><td>AI Agents</td><td>ReAct Loop, Agent Types, Custom GPTs, System Prompts</td><td>Research Race &amp; Build Your Study Agent</td></tr>
+          <tr><td>4</td><td>Image &amp; Video AI</td><td>Diffusion Models, Text-to-Video, AI Voiceover</td><td>4-Panel Comic Strip &amp; 30-Second Promo Video</td></tr>
+          <tr><td>5</td><td>Content Creation</td><td>AI Writing Assistants, Brand Design, Colour Psychology</td><td>School Newsletter &amp; Brand Identity Sprint</td></tr>
+          <tr><td>6</td><td>AI Productivity</td><td>Automation Mindset, Study Schedules, Business Pitching</td><td>Personal Productivity System &amp; Pitch Deck</td></tr>
+          <tr><td>7</td><td>Website Building</td><td>AI Builders, Frontend Basics, SEO, Analytics</td><td>Live Portfolio Website &amp; Peer Review</td></tr>
+          <tr><td>8</td><td>Agents in Action</td><td>Multi-Agent Systems, Zapier, Make.com, Career Paths</td><td>Event Planner Bot &amp; Agent Showcase</td></tr>
+          <tr><td>9</td><td>Monetisation</td><td>Freelance Skills, Digital Products, Service Pricing</td><td>Freelance Profile &amp; Capstone Project Brief</td></tr>
+          <tr><td>10</td><td>Capstone</td><td>Integration of all skills, Live Presentation</td><td>Capstone Project &amp; Parent Showcase</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 06 DELIVERY -->
+<section class="section section-alt fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">06</span> Delivery Model</div>
+    <h2 class="section-h">Flexible, <em>Online Live</em> Format</h2>
+    <p class="section-lead">Sessions delivered via Zoom or Google Meet with screen-share, breakout rooms, and live collaboration tools throughout. Best for students spread across locations or time-constrained institutions.</p>
+    <div class="g2">
+      <div class="card">
+        <div class="card-icon ci-blue">📅</div>
+        <h3>Weekday Model</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>3 sessions per week</li>
+          <li>Programme completes in 12–15 weeks</li>
+          <li>Best for after-school or elective activity</li>
+          <li>90-minute slot after school hours</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-gold">🗓️</div>
+        <h3>Weekend Model</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>2 sessions per weekend</li>
+          <li>Programme completes in 16 weeks</li>
+          <li>Best for coaching centres &amp; extracurricular programmes</li>
+          <li>Saturday / Sunday: Morning or Afternoon</li>
+        </ul>
+      </div>
+    </div>
+    <div class="t-wrapper" style="margin-top:2rem;">
+      <table class="t">
+        <thead><tr><th>Infrastructure Requirement</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Devices</td><td>One laptop or tablet per student. Windows, Mac, or Chromebook — mobile phones not recommended.</td></tr>
+          <tr><td>Internet Connection</td><td>Stable broadband required throughout each session</td></tr>
+          <tr><td>Email Access</td><td>Each student needs an email address to create free-tier accounts. School Google accounts ideal.</td></tr>
+          <tr><td>Software</td><td>No special installations required. All AI tools are web-based and free-tier accessible.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 07 TOOLS -->
+<section class="section fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">07</span> Technology &amp; Tools</div>
+    <h2 class="section-h">150+ <em>Industry-Standard</em> AI Tools</h2>
+    <p class="section-lead">All tools are real, industry-standard applications used by professionals worldwide. Every tool is either free or has a free-tier version adequate for student use. No paid subscriptions required.</p>
+    <div class="t-wrapper">
+      <table class="t">
+        <thead><tr><th>Category</th><th>Tools Used</th><th>Sessions</th></tr></thead>
+        <tbody>
+          <tr><td>AI Assistants</td><td>ChatGPT, Claude AI, Google Gemini, Microsoft Copilot, Perplexity AI</td><td>Sessions 1–20</td></tr>
+          <tr><td>LLM &amp; Prompting</td><td>OpenAI Tokenizer, ChatGPT, Claude, Gemini (advanced prompting)</td><td>Sessions 3–4</td></tr>
+          <tr><td>AI Agents &amp; Bots</td><td>Custom GPTs, Poe.com, Character.AI, Gemini Extensions</td><td>Sessions 5–6, 15–16</td></tr>
+          <tr><td>Automation</td><td>Zapier AI, Make.com, Notion AI, Reclaim.ai</td><td>Sessions 11, 15–16</td></tr>
+          <tr><td>Image Generation</td><td>DALL-E 3, Adobe Firefly, Canva AI, Microsoft Designer, Ideogram</td><td>Sessions 7–8</td></tr>
+          <tr><td>Video &amp; Animation</td><td>CapCut AI, Runway ML, Pika Labs, Canva Video, ElevenLabs</td><td>Session 8</td></tr>
+          <tr><td>Writing &amp; Content</td><td>Grammarly, Notion AI, Hemingway App, Canva Docs</td><td>Sessions 9–10</td></tr>
+          <tr><td>Website Building</td><td>Framer AI, Wix AI, Hostinger AI Builder, Carrd</td><td>Sessions 13–14</td></tr>
+          <tr><td>Presentations</td><td>Gamma.app, Beautiful.ai, Canva Presentations</td><td>Sessions 12, 18–20</td></tr>
+          <tr><td>Research &amp; Learning</td><td>Google NotebookLM, Khan Academy Khanmigo, Quizlet AI</td><td>Sessions 1–2, 11</td></tr>
+          <tr><td>Monetisation Platforms</td><td>Canva (digital products), Gumroad, Looka, Brandmark.io</td><td>Session 17</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-gold" style="margin-top:2rem;">
+      <h3>Student Data Privacy &amp; Safety</h3>
+      <p>Students are guided to use school or parent-supervised email addresses only. No personal or sensitive information is entered into any AI tool during sessions. AI ethics and responsible usage is taught in Session 2 as a core curriculum component — not an afterthought. Parents receive a full list of all tools and data practices in the welcome letter.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 08 OUTCOMES -->
+<section class="section section-alt fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">08</span> Student Experience &amp; Outcomes</div>
+    <h2 class="section-h">A Portfolio, Skills &amp; <em>Confidence</em></h2>
+    <p class="section-lead">What a student walks away with is not just knowledge — it is a body of work, a set of skills, and a new way of thinking about technology and problem-solving.</p>
+    <p style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-40);margin-bottom:0.5rem;">Tangible Portfolio Deliverables</p>
+    <div class="dlv-grid">
+      <div class="dlv-item"><span class="dlv-n">01</span><span class="dlv-t">Working AI-powered study assistant / custom chatbot</span></div>
+      <div class="dlv-item"><span class="dlv-n">02</span><span class="dlv-t">AI Agent on WhatsApp &amp; Telegram</span></div>
+      <div class="dlv-item"><span class="dlv-n">03</span><span class="dlv-t">Calling AI Agent</span></div>
+      <div class="dlv-item"><span class="dlv-n">04</span><span class="dlv-t">Personal portfolio website (live — no coding required)</span></div>
+      <div class="dlv-item"><span class="dlv-n">05</span><span class="dlv-t">Multiple AI Automation Projects</span></div>
+      <div class="dlv-item"><span class="dlv-n">06</span><span class="dlv-t">Multiple AI Applications using diverse tools</span></div>
+      <div class="dlv-item"><span class="dlv-n">07</span><span class="dlv-t">Branded logo, colour palette &amp; social media graphics</span></div>
+      <div class="dlv-item"><span class="dlv-n">08</span><span class="dlv-t">Multiple videos created with AI tools</span></div>
+      <div class="dlv-item"><span class="dlv-n">09</span><span class="dlv-t">Multiple images generated with AI tools</span></div>
+      <div class="dlv-item"><span class="dlv-n">10</span><span class="dlv-t">Business pitch deck with AI-generated market research</span></div>
+      <div class="dlv-item"><span class="dlv-n">11</span><span class="dlv-t">A complete capstone project of their own design</span></div>
+      <div class="dlv-item"><span class="dlv-n">12</span><span class="dlv-t">Guides, Prompts, Sample Projects &amp; Templates</span></div>
+    </div>
+    <div class="g2" style="margin-top:2rem;">
+      <div class="role-box">
+        <div class="role-hd a">Technical Skills Developed</div>
+        <ul class="role-ul a">
+          <li>Prompt engineering and LLM interaction</li>
+          <li>AI image and video generation</li>
+          <li>No-code website building</li>
+          <li>Workflow automation using Zapier and Make.com</li>
+          <li>Custom AI agent design</li>
+          <li>Data research using AI tools</li>
+          <li>Brand and content creation</li>
+        </ul>
+      </div>
+      <div class="role-box">
+        <div class="role-hd b">Soft Skills Developed</div>
+        <ul class="role-ul b">
+          <li>Critical thinking and problem framing</li>
+          <li>Iterative design and creative experimentation</li>
+          <li>Ethical reasoning around AI use</li>
+          <li>Public speaking and project presentation</li>
+          <li>Collaboration and peer feedback</li>
+          <li>Self-directed learning</li>
+          <li>Entrepreneurial mindset</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 09 ROLES -->
+<section class="section fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">09</span> Roles &amp; Responsibilities</div>
+    <h2 class="section-h">Built on <em>Clarity</em> &amp; Accountability</h2>
+    <p class="section-lead">A successful partnership is built on clarity. Below is a precise breakdown of what each party is responsible for throughout the programme duration.</p>
+    <div class="g2">
+      <div class="role-box">
+        <div class="role-hd a">AI Lab Studio Responsibilities</div>
+        <ul class="role-ul a">
+          <li>Deliver all sessions as scheduled</li>
+          <li>Provide all session materials and student workbooks</li>
+          <li>Assign a dedicated Programme Coordinator</li>
+          <li>Track and report individual student progress</li>
+          <li>Communicate with parents via institution's channel</li>
+          <li>Produce Certificates of Completion</li>
+          <li>Conduct the final Parent Showcase</li>
+          <li>Provide 48-hour advance notice of any session changes</li>
+          <li>Review and update tools for every new batch</li>
+        </ul>
+      </div>
+      <div class="role-box">
+        <div class="role-hd b">Partner Institution Responsibilities</div>
+        <ul class="role-ul b">
+          <li>Provide enrolled students</li>
+          <li>Designate a staff coordinator for communication</li>
+          <li>Distribute programme communications to parents</li>
+          <li>Manage student attendance and punctuality issues</li>
+          <li>Alert AI Lab Studio coordinator of any student concerns</li>
+          <li>Provide venue access for the Parent Showcase if required</li>
+          <li>Maintain confidentiality of curriculum materials</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 10 QA -->
+<section class="section section-alt fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">10</span> Quality Assurance &amp; Reporting</div>
+    <h2 class="section-h">Full <em>Transparency</em>, Built In</h2>
+    <p class="section-lead">We believe in full transparency with partner institutions. The following quality assurance mechanisms are built into every programme delivery.</p>
+    <div class="g3">
+      <div class="card">
+        <div class="card-icon ci-blue">📈</div>
+        <h3>Progress Tracking</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>Weekly attendance register shared with institution</li>
+          <li>Student participation tracked each session</li>
+          <li>Mid-programme check-in after Session 10</li>
+          <li>Full end-of-programme performance report</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-gold">💬</div>
+        <h3>Feedback Mechanisms</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>Student pulse survey on engagement</li>
+          <li>Parent satisfaction survey post-showcase</li>
+          <li>Coordinator debrief after final session</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-green">🛡️</div>
+        <h3>Curriculum Integrity</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>Tools reviewed and updated each new batch</li>
+          <li>All instructors follow same structured session plan</li>
+          <li>Rescheduled sessions replaced at no extra cost</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:2.5rem;">
+      <h3>End-of-Programme Report Includes</h3>
+      <div class="g2" style="margin-top:0.9rem;gap:0.8rem;">
+        <ul class="bl">
+          <li><strong>Attendance Summary</strong> — per student, per session percentage</li>
+          <li><strong>Project Completion Rate</strong> — deliverables completed and quality level</li>
+          <li><strong>Engagement Score</strong> — instructor-assessed participation rating</li>
+        </ul>
+        <ul class="bl">
+          <li><strong>Concept Mastery Highlights</strong> — which modules students engaged with most</li>
+          <li><strong>Standout Students</strong> — exceptional performers for institutional recognition</li>
+          <li><strong>Batch Summary</strong> — cohort performance &amp; recommendations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 11 AGREEMENT -->
+<section class="section fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">11</span> Partnership Agreement Terms</div>
+    <h2 class="section-h">Clear Terms, <em>Mutual</em> Protection</h2>
+    <p class="section-lead">The following terms govern the operational relationship between AI Lab Studio and the partner institution — designed to protect both parties and ensure smooth, professional programme delivery.</p>
+    <div class="g3">
+      <div class="card">
+        <div class="card-icon ci-blue">🗓️</div>
+        <h3>Session Management</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>Full session calendar agreed and locked before Day 1</li>
+          <li>Sessions cancelled with &lt;24 hours notice require makeup within 7 days</li>
+          <li>Exam pauses — sessions held in reserve and completed before final session</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-gold">💰</div>
+        <h3>Refund Policy</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li><strong>80% refund</strong> if requested before batch begins</li>
+          <li><strong>50% refund</strong> after attending first 3 sessions</li>
+          <li><strong>No refund</strong> from the 4th session onward</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon ci-green">⚖️</div>
+        <h3>Intellectual Property</h3>
+        <ul class="bl" style="margin-top:0.6rem;">
+          <li>All AI Lab Studio curriculum content remains AI Lab Studio IP</li>
+          <li>All student project outputs belong to the student</li>
+          <li>Partners may use AI Lab Studio name in their marketing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 12 PRICING -->
+<section class="section section-alt fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">12</span> Pricing</div>
+    <h2 class="section-h">Simple, <em>Transparent</em> Pricing</h2>
+    <p class="section-lead">No hidden costs. All tools used in the programme have free tiers — no additional software purchase required from students or parents.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Standard</div>
+        <div class="pricing-desc">The essentials to get your students started.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-feat">
+          <li>All 16 weeks of live sessions</li>
+          <li>Certificate of Completion</li>
+          <li>Session materials &amp; guides</li>
+        </ul>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-name">Premium</div>
+        <div class="pricing-desc">Best value for engaged, committed learners.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-feat">
+          <li>Everything in Standard</li>
+          <li>Recorded sessions (watch back anytime)</li>
+          <li>Extra learning resources library</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Elite</div>
+        <div class="pricing-desc">The ultimate personalised learning experience.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-feat">
+          <li>Everything in Premium</li>
+          <li>1:1 mentorship session</li>
+          <li>Personalised feedback &amp; review</li>
+          <li>Bonus: prompt packs, tool guides, templates</li>
+        </ul>
+      </div>
+    </div>
+    <div class="t-wrapper" style="margin-top:2.5rem;">
+      <table class="t">
+        <thead><tr><th>Discount Type</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Early Bird (10%)</td><td>Book at least 2 weeks before the batch start date</td></tr>
+          <tr><td>Sibling Discount (20%)</td><td>Applicable when two or more siblings enrol in the same batch</td></tr>
+          <tr><td>School / Bulk Enrolment</td><td>As per discussion — contact us for institutional rates</td></tr>
+          <tr><td>Referral Discount</td><td>As per discussion</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:0.8rem;font-size:0.77rem;color:var(--ink-40);">Note: One student can avail only one discount option.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 13 WHY US -->
+<section class="section fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">13</span> Why Partner With AI Lab Studio</div>
+    <h2 class="section-h">Genuine Outcomes, <em>Not Just</em> a Curriculum</h2>
+    <p class="section-lead">There are other AI education providers. Here is why AI Lab Studio is the right partner for institutions that care about genuine student outcomes — not just a curriculum on paper.</p>
+    <div class="vs-wrap">
+      <table class="cmp">
+        <thead><tr><th>What Others Typically Offer</th><th>✓ What AI Lab Studio Delivers</th></tr></thead>
+        <tbody>
+          <tr><td>Theory-heavy slides and videos</td><td>80% hands-on: every session ends with a real student-created deliverable</td></tr>
+          <tr><td>One or two AI tools repeated throughout</td><td>150+ real industry-used tools introduced across all sessions</td></tr>
+          <tr><td>Generic content not built for schools</td><td>Curriculum designed for Age 10+, age-appropriate and pedagogically sound</td></tr>
+          <tr><td>No parent engagement</td><td>Mid-programme reports, Parent Welcome Letter, and a live Showcase Session</td></tr>
+          <tr><td>No reporting or accountability</td><td>Attendance tracking, project completion reports, and end-of-batch performance summaries</td></tr>
+          <tr><td>Students forget within weeks</td><td>Students leave with a live portfolio — website, projects, certificate — they own and keep</td></tr>
+          <tr><td>Static curriculum that grows stale</td><td>Curriculum reviewed and updated for every new batch as AI tools evolve</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:2.5rem;">
+      <h3>What a Partnership Means for Your Institution's Reputation</h3>
+      <p>Schools and coaching centres that offer AI Lab Studio's Programme send a clear signal to parents: we are preparing your child for the world as it actually is. In a competitive educational landscape, being the institution that offers this programme before others in your area is a powerful differentiator. Parents who see the final Showcase become advocates. The portfolio students build is the proof.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 14 NEXT STEPS -->
+<section class="section section-alt fi">
+  <div class="wrapper">
+    <div class="section-eyebrow"><span class="num">14</span> Next Steps</div>
+    <h2 class="section-h">An <em>Intentionally</em> Simple Process</h2>
+    <p class="section-lead">We have kept this process intentionally simple. Getting your students into the programme requires only a few steps from your side.</p>
+    <div class="steps">
+      <div class="step-row"><div class="step-n">01</div><div class="step-body"><h4>Discovery Call</h4><p>A 30-minute call to answer questions, discuss batch size, preferred dates, and delivery format. No obligation whatsoever.</p></div></div>
+      <div class="step-row"><div class="step-n">02</div><div class="step-body"><h4>Proposal Acceptance</h4><p>If you are satisfied, we proceed with a signed partnership agreement.</p></div></div>
+      <div class="step-row"><div class="step-n">03</div><div class="step-body"><h4>Onboarding</h4><p>We conduct an onboarding meeting, share the Pre-Programme Checklist, and confirm the full session calendar with your coordinator.</p></div></div>
+      <div class="step-row"><div class="step-n">04</div><div class="step-body"><h4>Parent Communication</h4><p>AI Lab Studio provides a ready-to-send Parent Welcome Message. You distribute it to enrolled families via your existing channel.</p></div></div>
+      <div class="step-row"><div class="step-n">05</div><div class="step-body"><h4>Demo Session</h4><p>The first session is designed to immediately impress — students leave excited, and word spreads naturally.</p></div></div>
+      <div class="step-row"><div class="step-n">06</div><div class="step-body"><h4>Ongoing Partnership</h4><p>Weekly updates. We handle everything in the classroom. Mid-point check-in, Final Showcase, and Certification in the last session.</p></div></div>
+    </div>
+    <div class="callout" style="margin-top:3rem;">
+      <h3>Ready to Start the Conversation?</h3>
+      <p>This proposal is the beginning of what we hope is a long and impactful partnership. If anything raises a question or would benefit from a conversation — please reach out. We are responsive, flexible, and genuinely excited to work with institutions who share our belief in practical, future-ready education for every child. We look forward to hearing from you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">AI Lab Studio</div>
+      <div class="footer-tagline">Empowering the next generation through practical AI education. Age 10 &amp; Onwards · 16 Weeks · 150+ AI Tools.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-col-links">
+        <li><a href="http://www.ailabstudio.in">www.ailabstudio.in</a></li>
+        <li><a href="tel:7973432253">+91 797-343-2253</a></li>
+        <li><a href="mailto:Instagram@ai.lab.studio.in">Instagram@ai.lab.studio.in</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Programme</div>
+      <ul class="footer-col-links">
+        <li><a href="#">16-Week Full Programme</a></li>
+        <li><a href="#">Standard / Premium / Elite</a></li>
+        <li><a href="#">Online Live Sessions</a></li>
+        <li><a href="#">Certificate of Completion</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AI Lab Studio. All rights reserved.</span>
+    <span>Partnership Proposal · Prepared March 31, 2026</span>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('v'); }), { threshold: 0.07 });
+document.querySelectorAll('.fi').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
